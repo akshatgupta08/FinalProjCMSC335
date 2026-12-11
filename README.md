@@ -1,18 +1,18 @@
 # RecipeBox — Recipe Discovery & Personal Cookbook
 
-**Submitted by:** Akshat Vasu (akshatvasu2005)
+**Submitted by:** Akshat Gupta (akshatvasu2005)
 
-**Group Members:** Akshat Vasu (akshatvasu2005)
+**Group Members:** Akshat Gupta (akshatvasu2005)
 
 **App Description:** A recipe discovery and personal cookbook app where users can search thousands of recipes by name or category using TheMealDB API, view full details with ingredients and instructions, and save favorites to a personal MongoDB-backed cookbook with their own notes and star ratings.
 
-**YouTube Video Link:** *(Add link after recording demo)*
+**YouTube Video Link:** **
 
 **APIs:** [TheMealDB](https://www.themealdb.com/api.php) — Free meal/recipe database API providing recipe details, ingredients, categories, and instructional YouTube videos.
 
 **Contact Email:** akshatvasu2005@gmail.com
 
-**Deployed App Link:** *(Add Render deployment link here)*
+**Deployed App Link:** **
 
 ---
 
