@@ -1,0 +1,51 @@
+<%- include('partials/header') %>
+
+<section class="section">
+  <div class="container container-narrow">
+    <a href="/cookbook" class="back-link">&larr; Back to Cookbook</a>
+    <h1 class="page-title">Edit Recipe Notes</h1>
+
+    <div class="edit-card">
+      <div class="edit-recipe-preview">
+        <img src="<%= recipe.image %>" alt="<%= recipe.name %>">
+        <div>
+          <h2><%= recipe.name %></h2>
+          <div class="recipe-badges">
+            <% if (recipe.category) { %><span class="badge"><%= recipe.category %></span><% } %>
+            <% if (recipe.area) { %><span class="badge badge-secondary"><%= recipe.area %></span><% } %>
+          </div>
+        </div>
+      </div>
+
+      <form action="/cookbook/<%= recipe._id %>/edit" method="POST" class="edit-form">
+        <div class="form-group">
+          <label for="rating">Your Rating</label>
+          <div class="star-rating">
+            <% for (let i = 5; i >= 1; i--) { %>
+            <input type="radio" id="star<%= i %>" name="rating" value="<%= i %>" <%= recipe.rating === i ? 'checked' : '' %>>
+            <label for="star<%= i %>">&#9733;</label>
+            <% } %>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="notes">Personal Notes</label>
+          <textarea
+            id="notes"
+            name="notes"
+            class="form-control"
+            rows="5"
+            placeholder="Tips, modifications, what you'd change..."
+          ><%= recipe.notes %></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+          <a href="/cookbook" class="btn btn-secondary">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

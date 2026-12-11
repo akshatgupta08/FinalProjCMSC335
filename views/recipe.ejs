@@ -1,0 +1,111 @@
+<%- include('partials/header') %>
+
+<section class="section">
+  <div class="container">
+    <a href="/recipes/search" class="back-link">&larr; Back to Search</a>
+
+    <% if (locals.saved === 'success') { %>
+    <div class="alert alert-success">Recipe saved to your cookbook!</div>
+    <% } %>
+    <% if (locals.saved === 'already') { %>
+    <div class="alert alert-info">This recipe is already in your cookbook.</div>
+    <% } %>
+
+    <div class="recipe-detail">
+      <div class="recipe-detail-header">
+        <div class="recipe-detail-image">
+          <img src="<%= meal.strMealThumb %>" alt="<%= meal.strMeal %>">
+        </div>
+        <div class="recipe-detail-info">
+          <div class="recipe-badges">
+            <span class="badge"><%= meal.strCategory %></span>
+            <span class="badge badge-secondary"><%= meal.strArea %></span>
+          </div>
+          <h1><%= meal.strMeal %></h1>
+
+          <% if (!isSaved) { %>
+          <div class="save-form-wrapper">
+            <h3>Save to My Cookbook</h3>
+            <form action="/cookbook/save" method="POST" class="save-form">
+              <input type="hidden" name="mealId" value="<%= meal.idMeal %>">
+              <input type="hidden" name="name" value="<%= meal.strMeal %>">
+              <input type="hidden" name="category" value="<%= meal.strCategory || '' %>">
+              <input type="hidden" name="area" value="<%= meal.strArea || '' %>">
+              <input type="hidden" name="image" value="<%= meal.strMealThumb %>">
+
+              <div class="form-group">
+                <label for="rating">Your Rating</label>
+                <div class="star-rating">
+                  <% for (let i = 5; i >= 1; i--) { %>
+                  <input type="radio" id="star<%= i %>" name="rating" value="<%= i %>" <%= i === 3 ? 'checked' : '' %>>
+                  <label for="star<%= i %>">&#9733;</label>
+                  <% } %>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="notes">Personal Notes</label>
+                <textarea id="notes" name="notes" class="form-control" rows="3" placeholder="Any tips, modifications, or thoughts..."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-accent">Save to Cookbook</button>
+            </form>
+          </div>
+          <% } else { %>
+          <div class="already-saved">
+            <p class="saved-label">&#10003; Saved to your cookbook</p>
+            <% if (savedRecipe && savedRecipe.notes) { %>
+            <p class="saved-notes"><strong>Your notes:</strong> <%= savedRecipe.notes %></p>
+            <% } %>
+            <div class="saved-actions">
+              <a href="/cookbook/<%= savedRecipe._id %>/edit" class="btn btn-secondary btn-sm">Edit Notes</a>
+              <a href="/cookbook" class="btn btn-primary btn-sm">View Cookbook</a>
+            </div>
+          </div>
+          <% } %>
+        </div>
+      </div>
+
+      <div class="recipe-detail-body">
+        <div class="ingredients-section">
+          <h2>Ingredients</h2>
+          <ul class="ingredients-list">
+            <% ingredients.forEach(item => { %>
+            <li>
+              <span class="ingredient-measure"><%= item.measure %></span>
+              <span class="ingredient-name"><%= item.ingredient %></span>
+            </li>
+            <% }) %>
+          </ul>
+        </div>
+
+        <div class="instructions-section">
+          <h2>Instructions</h2>
+          <div class="instructions-text">
+            <% meal.strInstructions.split('\n').forEach(step => { %>
+              <% if (step.trim()) { %>
+              <p><%= step.trim() %></p>
+              <% } %>
+            <% }) %>
+          </div>
+        </div>
+      </div>
+
+      <% if (meal.strYoutube) { %>
+      <div class="video-section">
+        <h2>Watch the Recipe</h2>
+        <div class="video-wrapper">
+          <iframe
+            src="https://www.youtube.com/embed/<%= meal.strYoutube.split('v=')[1] %>"
+            title="<%= meal.strMeal %> Recipe Video"
+            frameborder="0"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

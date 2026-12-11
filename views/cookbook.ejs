@@ -1,0 +1,62 @@
+<%- include('partials/header') %>
+
+<section class="section">
+  <div class="container">
+    <div class="page-header">
+      <h1 class="page-title">My Cookbook</h1>
+      <a href="/recipes/search" class="btn btn-primary">+ Find Recipes</a>
+    </div>
+
+    <% if (locals.query && locals.query.deleted === 'success') { %>
+    <div class="alert alert-success">Recipe removed from your cookbook.</div>
+    <% } %>
+    <% if (locals.query && locals.query.updated === 'success') { %>
+    <div class="alert alert-success">Recipe updated successfully.</div>
+    <% } %>
+
+    <% if (savedRecipes.length === 0) { %>
+    <div class="empty-state">
+      <div class="empty-icon">📖</div>
+      <h3>Your cookbook is empty</h3>
+      <p>Start discovering recipes and save your favorites here.</p>
+      <a href="/recipes/search" class="btn btn-primary">Browse Recipes</a>
+    </div>
+    <% } else { %>
+    <p class="results-count-text"><%= savedRecipes.length %> recipe<%= savedRecipes.length !== 1 ? 's' : '' %> saved</p>
+    <div class="cookbook-grid">
+      <% savedRecipes.forEach(recipe => { %>
+      <div class="cookbook-card">
+        <div class="cookbook-card-image">
+          <img src="<%= recipe.image %>" alt="<%= recipe.name %>" loading="lazy">
+          <div class="cookbook-card-rating">
+            <% for (let i = 1; i <= 5; i++) { %>
+            <span class="star <%= i <= recipe.rating ? 'star-filled' : 'star-empty' %>">&#9733;</span>
+            <% } %>
+          </div>
+        </div>
+        <div class="cookbook-card-body">
+          <div class="recipe-badges">
+            <% if (recipe.category) { %><span class="badge"><%= recipe.category %></span><% } %>
+            <% if (recipe.area) { %><span class="badge badge-secondary"><%= recipe.area %></span><% } %>
+          </div>
+          <h3 class="cookbook-card-title"><%= recipe.name %></h3>
+          <% if (recipe.notes) { %>
+          <p class="cookbook-card-notes">"<%= recipe.notes.length > 100 ? recipe.notes.substring(0, 100) + '...' : recipe.notes %>"</p>
+          <% } %>
+          <p class="cookbook-card-date">Saved <%= recipe.savedAt.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }) %></p>
+          <div class="cookbook-card-actions">
+            <a href="/recipes/<%= recipe.mealId %>" class="btn btn-secondary btn-sm">View Recipe</a>
+            <a href="/cookbook/<%= recipe._id %>/edit" class="btn btn-primary btn-sm">Edit</a>
+            <form action="/cookbook/<%= recipe._id %>/delete" method="POST" class="inline-form" onsubmit="return confirm('Remove this recipe from your cookbook?')">
+              <button type="submit" class="btn btn-danger btn-sm">Remove</button>
+            </form>
+          </div>
+        </div>
+      </div>
+      <% }) %>
+    </div>
+    <% } %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

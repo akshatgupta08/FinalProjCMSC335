@@ -1,0 +1,71 @@
+<%- include('partials/header') %>
+
+<section class="section">
+  <div class="container">
+    <h1 class="page-title">Search Recipes</h1>
+
+    <div class="search-box">
+      <form action="/recipes/search" method="GET" class="search-form">
+        <div class="search-row">
+          <input
+            type="text"
+            name="q"
+            value="<%= query %>"
+            placeholder="Search by recipe name (e.g. pasta, sushi, tacos...)"
+            class="search-input"
+          >
+          <button type="submit" class="btn btn-primary">Search</button>
+        </div>
+      </form>
+      <p class="search-hint">Or browse by category:</p>
+      <div class="quick-categories">
+        <% ['Beef','Chicken','Dessert','Pasta','Seafood','Vegetarian','Lamb','Pork'].forEach(cat => { %>
+        <a href="/recipes/search?category=<%= cat %>" class="tag <%= category === cat ? 'tag-active' : '' %>"><%= cat %></a>
+        <% }) %>
+      </div>
+    </div>
+
+    <% if (searchType) { %>
+      <div class="results-header">
+        <h2>Results for <%= searchType %> <span class="results-count">(<%= meals.length %> found)</span></h2>
+      </div>
+    <% } %>
+
+    <% if (meals.length > 0) { %>
+    <div class="recipes-grid">
+      <% meals.forEach(meal => { %>
+      <div class="recipe-card">
+        <a href="/recipes/<%= meal.idMeal %>">
+          <div class="recipe-card-image">
+            <img src="<%= meal.strMealThumb %>" alt="<%= meal.strMeal %>" loading="lazy">
+          </div>
+          <div class="recipe-card-body">
+            <h3 class="recipe-card-title"><%= meal.strMeal %></h3>
+            <% if (meal.strCategory) { %>
+            <span class="badge"><%= meal.strCategory %></span>
+            <% } %>
+            <% if (meal.strArea) { %>
+            <span class="badge badge-secondary"><%= meal.strArea %></span>
+            <% } %>
+          </div>
+        </a>
+      </div>
+      <% }) %>
+    </div>
+    <% } else if (searchType) { %>
+    <div class="empty-state">
+      <div class="empty-icon">🔍</div>
+      <h3>No recipes found</h3>
+      <p>Try a different search term or browse by category above.</p>
+    </div>
+    <% } else { %>
+    <div class="empty-state">
+      <div class="empty-icon">🍳</div>
+      <h3>What are you craving?</h3>
+      <p>Search by dish name or browse the categories above to get started.</p>
+    </div>
+    <% } %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,66 @@
+<%- include('partials/header') %>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>Discover, Save & Cook</h1>
+    <p>Explore thousands of recipes from around the world. Save your favorites and add personal notes to build your own digital cookbook.</p>
+    <form action="/recipes/search" method="GET" class="hero-search-form">
+      <input type="text" name="q" placeholder="Search for a recipe (e.g. pasta, chicken...)" class="hero-search-input" required>
+      <button type="submit" class="btn btn-accent">Search Recipes</button>
+    </form>
+  </div>
+</section>
+
+<% if (featuredMeal) { %>
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Featured Recipe</h2>
+    <div class="featured-card">
+      <div class="featured-image">
+        <img src="<%= featuredMeal.strMealThumb %>" alt="<%= featuredMeal.strMeal %>">
+      </div>
+      <div class="featured-info">
+        <span class="badge"><%= featuredMeal.strCategory %></span>
+        <span class="badge badge-secondary"><%= featuredMeal.strArea %></span>
+        <h3><%= featuredMeal.strMeal %></h3>
+        <p><%= featuredMeal.strInstructions.substring(0, 200) %>...</p>
+        <a href="/recipes/<%= featuredMeal.idMeal %>" class="btn btn-primary">View Recipe</a>
+      </div>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<section class="section section-alt">
+  <div class="container">
+    <h2 class="section-title">Browse by Category</h2>
+    <% if (categories.length > 0) { %>
+    <div class="categories-grid">
+      <% categories.forEach(cat => { %>
+      <a href="/recipes/search?category=<%= encodeURIComponent(cat.strCategory) %>" class="category-card">
+        <img src="<%= cat.strCategoryThumb %>" alt="<%= cat.strCategory %>">
+        <div class="category-overlay">
+          <h3><%= cat.strCategory %></h3>
+        </div>
+      </a>
+      <% }) %>
+    </div>
+    <% } else { %>
+    <p class="text-center text-muted">Could not load categories. Please try again later.</p>
+    <% } %>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="cta-banner">
+      <div>
+        <h2>Start Your Cookbook</h2>
+        <p>Save your favorite recipes and add personal notes & ratings.</p>
+      </div>
+      <a href="/cookbook" class="btn btn-accent">View My Cookbook</a>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
