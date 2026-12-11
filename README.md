@@ -13,7 +13,7 @@
 **Contact Email:** akshatvasu2005@gmail.com
 
 
-**Deployed App Link:** **
+**Deployed App Link:** *https://finalprojcmsc335.onrender.com/*
 
 ---
 
