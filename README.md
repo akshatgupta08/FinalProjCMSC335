@@ -6,7 +6,7 @@
 
 **App Description:** A recipe discovery and personal cookbook app where users can search thousands of recipes by name or category using TheMealDB API, view full details with ingredients and instructions, and save favorites to a personal MongoDB-backed cookbook with their own notes and star ratings.
 
-**YouTube Video Link:** **
+**YouTube Video Link:** *https://www.youtube.com/watch?v=F4JMs6tLa5o*
 
 **APIs:** [TheMealDB](https://www.themealdb.com/api.php) — Free meal/recipe database API providing recipe details, ingredients, categories, and instructional YouTube videos.
 
