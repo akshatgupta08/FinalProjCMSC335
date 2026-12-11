@@ -1,8 +1,8 @@
 # RecipeBox — Recipe Discovery & Personal Cookbook
 
-**Submitted by:** Akshat Vasu (akshatvasu2005)
+**Submitted by:** Akshat Gupta (agupta39)
 
-**Group Members:** Akshat Vasu (akshatvasu2005)
+**Group Members:** Akshat Gupta (agupta39)
 
 **App Description:** A recipe discovery and personal cookbook app where users can search thousands of recipes by name or category using TheMealDB API, view full details with ingredients and instructions, and save favorites to a personal MongoDB-backed cookbook with their own notes and star ratings.
 
@@ -12,7 +12,7 @@
 
 **Contact Email:** akshatvasu2005@gmail.com
 
-**Deployed App Link:** *(Add Render deployment link here)*
+**Deployed App Link:** *https://finalprojcmsc335.onrender.com*
 
 ---
 

@@ -4,6 +4,7 @@ const axios = require('axios');
 const SavedRecipe = require('../models/SavedRecipe');
 
 const MEALDB_BASE = 'https://www.themealdb.com/api/json/v1/1';
+const axiosConfig = { timeout: 10000 };
 
 // Search recipes
 router.get('/search', async (req, res) => {
@@ -14,16 +15,16 @@ router.get('/search', async (req, res) => {
 
   try {
     if (category) {
-      const response = await axios.get(`${MEALDB_BASE}/filter.php?c=${encodeURIComponent(category)}`);
+      const response = await axios.get(`${MEALDB_BASE}/filter.php?c=${encodeURIComponent(category)}`, axiosConfig);
       meals = response.data.meals || [];
       searchType = `Category: ${category}`;
     } else if (query) {
-      const response = await axios.get(`${MEALDB_BASE}/search.php?s=${encodeURIComponent(query)}`);
+      const response = await axios.get(`${MEALDB_BASE}/search.php?s=${encodeURIComponent(query)}`, axiosConfig);
       meals = response.data.meals || [];
       searchType = `"${query}"`;
     }
   } catch (err) {
-    console.error('Search error:', err.message);
+    console.error('Search error:', err.message, err.code);
   }
 
   res.render('search', {
@@ -38,7 +39,7 @@ router.get('/search', async (req, res) => {
 // View single recipe
 router.get('/:id', async (req, res) => {
   try {
-    const response = await axios.get(`${MEALDB_BASE}/lookup.php?i=${req.params.id}`);
+    const response = await axios.get(`${MEALDB_BASE}/lookup.php?i=${req.params.id}`, axiosConfig);
     const meal = response.data.meals ? response.data.meals[0] : null;
 
     if (!meal) {
@@ -66,7 +67,7 @@ router.get('/:id', async (req, res) => {
       savedRecipe: isSaved
     });
   } catch (err) {
-    console.error('Recipe detail error:', err.message);
+    console.error('Recipe detail error:', err.message, err.code);
     res.status(500).render('error', { title: 'Server Error', message: 'Could not load recipe.' });
   }
 });
